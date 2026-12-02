@@ -163,3 +163,15 @@ button:hover{
     padding: 0.4rem 0.8rem;
     border-radius: 10px;
 }
+.aguardando{
+    width: 90%;
+    margin: 1rem auto;
+    padding: 1.5rem 2rem;
+    background: var(--fundo-div);
+    border-radius: 20px;
+}
+
+.aguardando p{
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+}

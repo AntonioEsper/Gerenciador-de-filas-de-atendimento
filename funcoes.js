@@ -13,6 +13,7 @@
         }
 
         function senhaClientes() {
+            atualizarContadores();
             document.getElementById("senha-clientes").innerHTML = senhaCliente;
         }
 
@@ -23,7 +24,7 @@
             comum.push("C-"+clicks); // Adiciona o tipo da senha + o click no Array
             senhaClientes();// Exibe a senha do Cliente no painel
         }
-
+ 
         function addRapido(){
             click()
             senhaCliente = "R-"+clicks;
@@ -45,7 +46,7 @@
         function chamarRapido(){
             if(rapido.length > 0){
                 document.getElementById("visor-tela").innerHTML = rapido[0]; 
-                rapido.shift();
+                rapido.shift(); atualizarContadores();;
                 document.getElementById("numero-caixa").innerHTML = event.target.id; registrarChamada();
             }else{
                 chamarPrioritario()
@@ -74,7 +75,7 @@
         function chamarComum(){  
             if(comum.length >0){
                 document.getElementById("visor-tela").innerHTML = comum[0]; 
-                comum.shift();
+                comum.shift();atualizarContadores();
                 document.getElementById("numero-caixa").innerHTML = event.target.id; registrarChamada();
             }else{
                 chamarPrioritario()
@@ -129,4 +130,10 @@ function registrarChamada(){
         li.textContent = item;
         lista.appendChild(li);
     });
+}
+// Mostra quantas senhas estão aguardando em cada fila
+function atualizarContadores(){
+    document.getElementById("qtd-comum").innerHTML = comum.length;
+    document.getElementById("qtd-rapido").innerHTML = rapido.length;
+    document.getElementById("qtd-prioritario").innerHTML = prioritario.length;
 }
