@@ -13,6 +13,7 @@
         }
 
         function senhaClientes() {
+            atualizarContadores();
             document.getElementById("senha-clientes").innerHTML = senhaCliente;
         }
 
@@ -23,7 +24,7 @@
             comum.push("C-"+clicks); // Adiciona o tipo da senha + o click no Array
             senhaClientes();// Exibe a senha do Cliente no painel
         }
-
+ 
         function addRapido(){
             click()
             senhaCliente = "R-"+clicks;
@@ -45,8 +46,8 @@
         function chamarRapido(){
             if(rapido.length > 0){
                 document.getElementById("visor-tela").innerHTML = rapido[0]; 
-                rapido.shift();
-                document.getElementById("numero-caixa").innerHTML = event.target.id;
+                rapido.shift(); atualizarContadores();;
+                document.getElementById("numero-caixa").innerHTML = event.target.id; registrarChamada();
             }else{
                 chamarPrioritario()
             }
@@ -59,7 +60,7 @@
             if(prioritario.length > 0){
                 document.getElementById("visor-tela").innerHTML = prioritario[0]; 
                 prioritario.shift();
-                document.getElementById("numero-caixa").innerHTML = event.target.id;  
+                document.getElementById("numero-caixa").innerHTML = event.target.id; registrarChamada();  
             }else if(rapido.length > 0){
                 chamarRapido();
             }else if (comum.length > 0){
@@ -74,8 +75,8 @@
         function chamarComum(){  
             if(comum.length >0){
                 document.getElementById("visor-tela").innerHTML = comum[0]; 
-                comum.shift();
-                document.getElementById("numero-caixa").innerHTML = event.target.id;
+                comum.shift();atualizarContadores();
+                document.getElementById("numero-caixa").innerHTML = event.target.id; registrarChamada();
             }else{
                 chamarPrioritario()
             } 
@@ -112,4 +113,27 @@
                 chamarComum()
             }
         }        
- 
+ // Guarda as últimas senhas chamadas e mostra na tela
+var historico = [];
+
+function registrarChamada(){
+    var senha = document.getElementById("visor-tela").innerHTML;
+    var caixa = document.getElementById("numero-caixa").innerHTML;
+    historico.unshift(senha + " - " + caixa); // adiciona no começo da lista
+    if(historico.length > 5){
+        historico.pop(); // mantém só as 5 mais recentes
+    }
+    var lista = document.getElementById("lista-historico");
+    lista.innerHTML = "";
+    historico.forEach(function(item){
+        var li = document.createElement("li");
+        li.textContent = item;
+        lista.appendChild(li);
+    });
+}
+// Mostra quantas senhas estão aguardando em cada fila
+function atualizarContadores(){
+    document.getElementById("qtd-comum").innerHTML = comum.length;
+    document.getElementById("qtd-rapido").innerHTML = rapido.length;
+    document.getElementById("qtd-prioritario").innerHTML = prioritario.length;
+}
