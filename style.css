@@ -142,3 +142,24 @@ button{
 button:hover{
     filter: brightness(1.2);
 }
+.historico{
+    width: 90%;
+    margin: 1rem auto;
+    padding: 1.5rem 2rem;
+    background: var(--fundo-div);
+    border-radius: 20px;
+}
+
+.historico ul{
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+.historico li{
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+}
